@@ -1,0 +1,309 @@
+/* ══════════════════════════════════════════════════════════
+   RESULTS PANEL
+   ══════════════════════════════════════════════════════════ */
+
+.results-panel {
+  animation: slideInUp 0.7s ease;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.results-header h1 {
+  font-size: var(--font-3xl);
+  font-weight: 800;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-xs);
+}
+
+.results-header p {
+  color: var(--text-secondary);
+  font-size: var(--font-base);
+}
+
+/* ── eGFR Hero Card ─────────────────────────────────────── */
+.egfr-hero {
+  padding: var(--space-2xl);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.egfr-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 212, 170, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.egfr-value-container {
+  position: relative;
+  margin-bottom: var(--space-lg);
+}
+
+.egfr-label {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-sm);
+}
+
+.egfr-value {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+  animation: scaleIn 0.5s ease 0.2s both;
+}
+
+.egfr-unit {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── CKD Stage Badge ────────────────────────────────────── */
+.ckd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-full);
+  font-size: var(--font-base);
+  font-weight: 600;
+  animation: scaleIn 0.5s ease 0.4s both;
+}
+
+.ckd-badge-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ── eGFR Gauge Bar ─────────────────────────────────────── */
+.gauge-section {
+  padding: var(--space-lg) var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.gauge-title {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.gauge-bar-container {
+  position: relative;
+  margin-bottom: var(--space-xl);
+}
+
+.gauge-bar {
+  display: flex;
+  height: 16px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.gauge-segment {
+  height: 100%;
+  transition: opacity var(--transition-base);
+}
+
+.gauge-segment:hover {
+  opacity: 0.8;
+}
+
+.gauge-marker {
+  position: absolute;
+  top: -10px;
+  transform: translateX(-50%);
+  transition: left var(--transition-slow);
+}
+
+.gauge-marker-arrow {
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid var(--text-primary);
+  margin: 0 auto;
+}
+
+.gauge-marker-value {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-sm);
+}
+
+.gauge-label-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gauge-label-stage {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.gauge-label-range {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── Info Cards Grid ────────────────────────────────────── */
+.info-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+@media (max-width: 540px) {
+  .info-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-card {
+  padding: var(--space-lg);
+  animation: fadeInUp 0.5s ease both;
+}
+
+.info-card:nth-child(1) { animation-delay: 0.1s; }
+.info-card:nth-child(2) { animation-delay: 0.2s; }
+.info-card:nth-child(3) { animation-delay: 0.3s; }
+.info-card:nth-child(4) { animation-delay: 0.4s; }
+
+.info-card-label {
+  font-size: var(--font-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-xs);
+}
+
+.info-card-value {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.info-card-unit {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Recommendations ────────────────────────────────────── */
+.recommendations-section {
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.recommendations-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.recommendations-title span {
+  font-size: var(--font-xl);
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  animation: fadeInUp 0.4s ease both;
+}
+
+.recommendation-item:last-child {
+  border-bottom: none;
+}
+
+.recommendation-bullet {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+  margin-top: 7px;
+}
+
+.recommendation-text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Disclaimer ─────────────────────────────────────────── */
+.disclaimer-section {
+  padding: var(--space-lg) var(--space-xl);
+  background: rgba(240, 201, 41, 0.05);
+  border: 1px solid rgba(240, 201, 41, 0.15);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.disclaimer-icon {
+  font-size: var(--font-xl);
+  flex-shrink: 0;
+}
+
+.disclaimer-text {
+  font-size: var(--font-sm);
+  color: var(--warning);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── Action Buttons ─────────────────────────────────────── */
+.results-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.results-actions .btn-primary {
+  min-width: 220px;
+}
+
+.results-actions .btn-secondary {
+  min-width: 180px;
+}
